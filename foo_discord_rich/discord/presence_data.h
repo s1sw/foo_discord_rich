@@ -27,6 +27,7 @@ public:
     qwr::u8string bottomText;
     qwr::u8string largeImageKey;
     qwr::u8string smallImageKey;
+    qwr::u8string nameText;
     double trackLength = 0;
 };
 

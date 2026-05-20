@@ -11,7 +11,7 @@ index 1be8390..e8a5e85 100644
    - Regex: '^("|<)stdafx\.h(pp)?("|>)'
      Priority: -1
 diff --git a/submodules/discord-rpc/include/discord_rpc.h b/submodules/discord-rpc/include/discord_rpc.h
-index 9470434..20f29bc 100644
+index 9470434..c10858b 100644
 --- a/submodules/discord-rpc/include/discord_rpc.h
 +++ b/submodules/discord-rpc/include/discord_rpc.h
 @@ -23,7 +23,17 @@
@@ -32,17 +32,28 @@ index 9470434..20f29bc 100644
      const char* state;   /* max 128 bytes */
      const char* details; /* max 128 bytes */
      int64_t startTimestamp;
+@@ -39,6 +49,7 @@ typedef struct DiscordRichPresence {
+     const char* matchSecret;    /* max 128 bytes */
+     const char* joinSecret;     /* max 128 bytes */
+     const char* spectateSecret; /* max 128 bytes */
++    const char* name;
+     int8_t instance;
+ } DiscordRichPresence;
+ 
 diff --git a/submodules/discord-rpc/src/serialization.cpp b/submodules/discord-rpc/src/serialization.cpp
-index 70efa63..e822dfc 100644
+index 70efa63..8e1437d 100644
 --- a/submodules/discord-rpc/src/serialization.cpp
 +++ b/submodules/discord-rpc/src/serialization.cpp
-@@ -104,6 +104,9 @@ size_t JsonWriteRichPresenceObj(char* dest,
- 
+@@ -105,8 +105,12 @@ size_t JsonWriteRichPresenceObj(char* dest,
              if (presence != nullptr) {
                  WriteObject activity(writer, "activity");
-+
+ 
 +                WriteKey(writer, "type");
 +                writer.Int(presence->activityType);
- 
++
                  WriteOptionalString(writer, "state", presence->state);
                  WriteOptionalString(writer, "details", presence->details);
++                WriteOptionalString(writer, "name", presence->name);
+ 
+                 if (presence->startTimestamp || presence->endTimestamp) {
+                     WriteObject timestamps(writer, "timestamps");

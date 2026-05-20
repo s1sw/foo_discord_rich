@@ -35,6 +35,7 @@ public:
         COMMAND_HANDLER_EX( IDC_EDIT_TOP_TEXT, EN_CHANGE, OnDdxUiChange )
         COMMAND_HANDLER_EX( IDC_EDIT_MIDDLE_TEXT, EN_CHANGE, OnDdxUiChange )
         COMMAND_HANDLER_EX( IDC_EDIT_BOTTOM_TEXT, EN_CHANGE, OnDdxUiChange )
+        COMMAND_HANDLER_EX( IDC_EDIT_NAME_TEXT, EN_CHANGE, OnDdxUiChange )
         COMMAND_HANDLER_EX( IDC_CHECK_FETCH_ALBUM_ART, BN_CLICKED, OnDdxUiChange )
         COMMAND_RANGE_CODE_HANDLER_EX( IDC_RADIO_IMG_LIGHT, IDC_RADIO_IMG_DISABLED, BN_CLICKED, OnDdxUiChange )
         COMMAND_RANGE_CODE_HANDLER_EX( IDC_RADIO_PLAYBACK_IMG_LIGHT, IDC_RADIO_PLAYBACK_IMG_DISABLED, BN_CLICKED, OnDdxUiChange )
@@ -77,10 +78,10 @@ private:
                             topTextQuery,
                             middleTextQuery,
                             bottomTextQuery,
+                            nameTextQuery,
                             enableAlbumArtFetch,
                             largeImageSettings,
                             smallImageSettings,
-                            timeSettings,
                             disableWhenPaused,
                             swapSmallImages )
     // clang-format on

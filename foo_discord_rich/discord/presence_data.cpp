@@ -72,6 +72,7 @@ bool PresenceData::operator==( const PresenceData& other )
 
     return areStringsSame( presence.state, other.presence.state )
            && areStringsSame( presence.details, other.presence.details )
+           && areStringsSame( presence.name, other.presence.name )
            && areStringsSame( presence.largeImageKey, other.presence.largeImageKey )
            && areStringsSame( presence.largeImageText, other.presence.largeImageText )
            && areStringsSame( presence.smallImageKey, other.presence.smallImageKey )
@@ -95,6 +96,7 @@ void PresenceData::CopyData( const PresenceData& other )
     largeImageKey = other.largeImageKey;
     smallImageKey = other.smallImageKey;
     trackLength = other.trackLength;
+    nameText = other.nameText;
 
     memcpy( &presence, &other.presence, sizeof( presence ) );
     UpdateTextFieldPointers();
@@ -108,6 +110,7 @@ void PresenceData::UpdateTextFieldPointers()
     presence.details = topText.c_str();
     presence.state = middleText.c_str();
     presence.largeImageText = bottomText.c_str();
+    presence.name = nameText.c_str();
 }
 
 } // namespace drp::internal
@@ -282,6 +285,8 @@ void PresenceModifier::UpdateTrack( metadb_handle_ptr metadb )
     fixStringLength( pd.middleText );
     pd.bottomText = queryData( config::bottomTextQuery );
     fixStringLength( pd.bottomText );
+    pd.nameText = queryData( config::nameTextQuery );
+    fixStringLength( pd.nameText );
     pd.UpdateTextFieldPointers();
 
     const qwr::u8string lengthStr = queryData( "[%length_seconds_fp%]" );
@@ -295,30 +300,17 @@ void PresenceModifier::UpdateDuration( double currentTime )
 {
     auto& pd = presenceData_;
     auto pc = playback_control::get();
-    const config::TimeSetting timeSetting = ( ( pd.trackLength && pc->is_playing() && !pc->is_paused() ) ? config::timeSettings : config::TimeSetting::Disabled );
-    switch ( timeSetting )
-    {
-    case config::TimeSetting::Elapsed:
+    bool setTime = ( pd.trackLength && pc->is_playing() && !pc->is_paused() );
+
+    if ( setTime )
     {
         pd.presence.startTimestamp = std::time( nullptr ) - std::llround( currentTime );
-        pd.presence.endTimestamp = 0;
-
-        break;
-    }
-    case config::TimeSetting::Remaining:
-    {
-        pd.presence.startTimestamp = 0;
         pd.presence.endTimestamp = std::time( nullptr ) + std::max<uint64_t>( 0, std::llround( pd.trackLength - currentTime ) );
-
-        break;
     }
-    case config::TimeSetting::Disabled:
+    else
     {
         pd.presence.startTimestamp = 0;
         pd.presence.endTimestamp = 0;
-
-        break;
-    }
     }
 }
 

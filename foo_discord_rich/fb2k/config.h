@@ -21,7 +21,6 @@ enum class TimeSetting : uint8_t
 extern qwr::fb2k::ConfigBool isEnabled;
 extern qwr::fb2k::ConfigUint8Enum<ImageSetting> largeImageSettings;
 extern qwr::fb2k::ConfigUint8Enum<ImageSetting> smallImageSettings;
-extern qwr::fb2k::ConfigUint8Enum<TimeSetting> timeSettings;
 extern qwr::fb2k::ConfigBool enableAlbumArtFetch;
 extern qwr::fb2k::ConfigBool enableArtUpload;
 extern qwr::fb2k::ConfigString artUploadCmd;
@@ -31,6 +30,7 @@ extern qwr::fb2k::ConfigString topTextQuery;
 extern qwr::fb2k::ConfigString middleTextQuery;
 extern qwr::fb2k::ConfigString bottomTextQuery;
 extern qwr::fb2k::ConfigString bottomTextQuery_v1_deprecated;
+extern qwr::fb2k::ConfigString nameTextQuery;
 
 extern qwr::fb2k::ConfigString discordAppToken;
 extern qwr::fb2k::ConfigString largeImageId_Light;
